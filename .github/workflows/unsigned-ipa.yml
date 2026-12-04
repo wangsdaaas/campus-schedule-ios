@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - CampusSchedule-iOS.zip
+      - .github/workflows/unsigned-ipa.yml
 
 permissions:
   contents: read
@@ -21,7 +22,7 @@ jobs:
         shell: bash
         run: |
           if [[ -f CampusSchedule-iOS.zip ]]; then
-            unzip -q CampusSchedule-iOS.zip
+            python3 -m zipfile -e CampusSchedule-iOS.zip .
             cd CampusSchedule-iOS
           fi
           bash build-unsigned-ipa.sh
